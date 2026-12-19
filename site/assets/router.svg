@@ -18,8 +18,8 @@
     </radialGradient>
     <radialGradient id="fade"><stop stop-color="white" offset=".4"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
     <mask id="vignette"><ellipse cx="296" cy="170" rx="305" ry="152" fill="url(#fade)"/></mask>
-    <pattern id="grid" width="72" height="32" patternUnits="userSpaceOnUse">
-      <path d="M0 0 72 32M72 0 0 32" stroke="#77baff" stroke-opacity=".23" stroke-width=".7"/>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M20 0v40M0 20h40" stroke="#77baff" stroke-opacity=".23"/>
     </pattern>
     <pattern id="fins" width="6" height="100" patternUnits="userSpaceOnUse">
       <path d="M1 0v100" stroke="#081523" stroke-width="3"/><path d="M3 0v100" stroke="#9fbedb" stroke-opacity=".42"/>
@@ -39,19 +39,23 @@
       <rect width="4" height="2" rx=".5"/>
       <rect width="5" height="3" filter="url(#blur)"/>
     </g>
-    <g id="cube" stroke-linejoin="round">
-      <ellipse cy="-23" rx="85" ry="82" fill="url(#halo)" opacity=".55"/>
-      <g fill="#071d2e" fill-opacity=".72" stroke="currentColor" stroke-width="1.5">
-        <path d="M-50-46 0-70 50-54 0-30z" fill="currentColor" fill-opacity=".34"/>
-        <path d="M-50-46 0-30 0 20-50 4zM0-30 50-54V-4L0 20Z"/>
+    <!-- The cube edges follow the same .31 and -.48 slopes as the lid. -->
+    <path id="outline" d="M-50-45.5 0-69.5 50-54V-4L0 20-50 4.5z"/>
+    <path id="edges" d="M-50-45.5 0-30 50-54M0-30V20"/>
+    <g id="cube" stroke-linejoin="round" fill="none">
+      <ellipse cy="-23" rx="94" ry="91" fill="url(#halo)" opacity=".55"/>
+      <use xlink:href="#outline" fill="#071d2e" fill-opacity=".92"/>
+      <path d="M-50-45.5 0-69.5 50-54 0-30z" fill="currentColor" fill-opacity=".34"/>
+      <path d="M-50-45.5 0-30 50-54V-4L0 20-50 4.5z" fill="url(#glass)"/>
+      <path d="M-50 4.5 0-19.5 50-4M0-19.5v-50" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/>
+      <path d="M-45-38.95v40L-5 13.45M45-46.6v40L5 12.6" stroke="currentColor" opacity=".45"/>
+      <g stroke="currentColor" stroke-width="3.5" filter="url(#blur)">
+        <use xlink:href="#outline"/><use xlink:href="#edges"/>
       </g>
-      <path d="M-50-46 0-30 0 20-50 4zM0-30 50-54V-4L0 20Z" fill="url(#glass)"/>
-      <path d="M-50 4 0-20 50-4M0-20v-50" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/>
-      <path d="M-49-46 0-30 49-54M0-30V20" fill="none" stroke="#d7ffff" stroke-width="1.5"/>
-      <path d="M-50-46 0-70 50-54V-4L0 20-50 4zM-50-46 0-30 50-54M0-30V20" fill="none" stroke="currentColor" stroke-width="3" filter="url(#blur)"/>
-      <path d="M-45-39v39L-6 13M44-46v39L6 12" stroke="currentColor" fill="none" opacity=".45"/>
+      <use xlink:href="#outline" stroke="currentColor" stroke-width="1.7"/>
+      <use xlink:href="#edges" stroke="#d7ffff" stroke-width="1.7"/>
       <g fill="currentColor">
-        <circle cy="-30" r="2"/><circle cy="20" r="2"/><circle cx="-50" cy="-46" r="2"/><circle cx="50" cy="-54" r="2"/>
+        <circle cy="-30" r="2"/><circle cy="20" r="2"/><circle cx="-50" cy="-45.5" r="2"/><circle cx="50" cy="-54" r="2"/>
       </g>
     </g>
     <g id="pin" fill="#0a222e" stroke="#4ce5f6">
@@ -59,17 +63,19 @@
     </g>
   </defs>
 
-  <!-- Circuit traces on the work surface -->
+  <!-- Project the grid and traces onto a plane parallel to the lid. -->
   <g mask="url(#vignette)">
-    <path d="M0 0h580v320H0z" fill="url(#grid)"/>
-    <g fill="none" stroke="#40cfe5" stroke-width="1.25" opacity=".72">
-      <path d="m-20 170 113 40 77-37M0 245l100-48 21 7 70-34M185 200l-92 44-34-11-40 20M282 230l-87 42-46-15-113 54"/>
-      <path d="m216 235-70 34-32-10-60 29M272 259l-74 35M340 113l82-39 60 19 96-46M380 130l93-45 44 14 93-44M423 170l84-40 33 11 50-24"/>
-      <path d="m413 208 79 25 37-18 83 27M440 197l51 16 24-12 75 25M367 248l111 35 108-52M150 140l-71-23-90 44M168 125 70 94 3 126"/>
+    <g transform="matrix(1 .31 1 -.48 108 198)">
+      <rect x="-320" y="-200" width="800" height="640" fill="url(#grid)"/>
+      <g fill="none" stroke="#40cfe5" stroke-width="1.65" opacity=".72">
+        <path d="M-112-21H6V56M3-120V-42H28V12M49 28V-64H18V-118M146 28V-59H100V-172"/>
+        <path d="M82 12V-74H55V-135M176 12V-86M10 160V308H63V376M79 160V286H124V378M156 150V243H190V292"/>
+        <path d="M198 107H278V144H362M200 131H252V156H328M221 38H332V134M-40 91H-120V0M-40 116H-140V48"/>
+      </g>
     </g>
-    <use xlink:href="#pin" x="93" y="210"/><use xlink:href="#pin" x="79" y="117"/>
-    <use xlink:href="#pin" x="149" y="257"/><use xlink:href="#pin" x="473" y="85"/>
-    <use xlink:href="#pin" x="507" y="130"/><use xlink:href="#pin" x="492" y="233"/>
+    <use xlink:href="#pin" x="93" y="209.94"/><use xlink:href="#pin" x="79" y="117.12"/>
+    <use xlink:href="#pin" x="149" y="257.32"/><use xlink:href="#pin" x="473" y="85.21"/>
+    <use xlink:href="#pin" x="507" y="129.72"/><use xlink:href="#pin" x="493" y="232.82"/>
   </g>
   <ellipse cx="305" cy="217" rx="198" ry="65" fill="#000" opacity=".7" filter="url(#shadow)"/>
   <!-- Router housing -->
@@ -100,16 +106,22 @@
     <g transform="matrix(1 .31 1 -.48 0 0)">
       <rect width="240" height="130" rx="3" fill="url(#top)" stroke="#8293a8" stroke-width="1.5"/>
       <rect x="10" y="8" width="220" height="114" rx="5" fill="url(#fins)"/>
-      <rect x="16" y="28" width="208" height="74" rx="6" fill="#112735" stroke="#73bbdb"/>
-      <rect x="20" y="32" width="200" height="66" rx="4" fill="url(#halo)" stroke="#4ae7f1" filter="url(#blur)"/>
-      <path d="M24 36h192v58H24zM88 36v58m64 0V36" stroke="#46d8ed" fill="none" opacity=".65"/>
+      <rect x="12" y="28" width="216" height="74" rx="6" fill="#112735" stroke="#73bbdb"/>
+      <rect x="16" y="32" width="208" height="66" rx="4" fill="url(#halo)" stroke="#4ae7f1" filter="url(#blur)"/>
+      <path d="M18 36h204v58H18zM86 36v58m68 0V36" stroke="#46d8ed" fill="none" opacity=".65"/>
     </g>
   </g>
-  <!-- Containers -->
-  <g stroke="#6deefd" stroke-dasharray="2 4" opacity=".8">
-    <path d="M157 111v25m44-11v25m44-46v25M249 94v70m44-56v74m44-95v72M341 167v27m44-12v28m44-49v30"/>
+  <!-- Start the guides at the bottom corners and end each with a dash on the lid. -->
+  <g transform="translate(211 106.5) scale(.78)" color="#44ffd4">
+    <path id="sideGuides" d="M-50 4.5v36M0 20v36M50-4v36" stroke="#6deefd" stroke-width="1.25" stroke-dasharray="2.4 4.8" stroke-dashoffset="2.4" opacity=".8"/>
+    <use xlink:href="#cube"/>
   </g>
-  <use xlink:href="#cube" transform="translate(201 108) scale(.88)" color="#44ffd4"/>
-  <use xlink:href="#cube" transform="translate(293 91) scale(.88)" color="#48edff"/>
-  <use xlink:href="#cube" transform="translate(385 164) scale(.88)" color="#459eff"/>
+  <g transform="translate(293 89.8) scale(.78)" color="#48edff">
+    <path d="M-50 4.5v90M0 20v90M50-4v90" stroke="#6deefd" stroke-width="1.25" stroke-dasharray="2.5 5" stroke-dashoffset="2.5" opacity=".8"/>
+    <use xlink:href="#cube"/>
+  </g>
+  <g transform="translate(375 157.34) scale(.78)" color="#459eff">
+    <use xlink:href="#sideGuides"/>
+    <use xlink:href="#cube"/>
+  </g>
 </svg>

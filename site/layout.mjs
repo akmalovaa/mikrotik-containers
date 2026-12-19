@@ -44,7 +44,7 @@ export function layout(page, content) {
     <div class="wrap">
       <a class="brand" href="index.html"><img width="34" height="34" src="assets/mark.svg" alt="">MikroTik Containers</a>
       <nav aria-label="Main">${links}</nav>
-      <a class="github" href="${repository}">${icon('github')} GitHub ${icon('arrow')}</a>
+      <a class="github" href="${repository}" target="_blank" rel="noopener">${icon('github')} GitHub ${icon('arrow')}</a>
     </div>
   </header>
   <main>${content}</main>
