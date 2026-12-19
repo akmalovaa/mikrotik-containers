@@ -1,0 +1,38 @@
+Project logos from Dashboard Icons
+https://github.com/homarr-labs/dashboard-icons
+Apache License 2.0 (see LICENSE). Trademarks belong to their respective owners.
+
+Three files use the local project name instead of the upstream filename.
+cloudflared.svg           cloudflare.svg
+librespeed.svg            librespeed-light.svg
+mikrotik-proxy-manager.svg  mikrotik-light.svg
+
+Renamed files in apps/ (local filename followed by the Dashboard Icons filename)
+backrest.svg  backrest-light.svg
+birdnet-go.webp  birdnet.webp
+cinny.svg  cinny-light.svg
+continuwuity.svg  matrix-light.svg
+docker-with-dockge.svg  dockge.svg
+docker-with-komodo.svg  komodo.svg
+docker-with-portainer.svg  portainer.svg
+frigate.svg  frigate-light.svg
+hermes-agent.svg  hermes-agent-alt-light.svg
+jackett.svg  jackett-light.svg
+jupyter-notebook.svg  jupyter.svg
+mediamanager.svg  media-manager.svg
+nodered.svg  node-red.svg
+onlyoffice-docs.svg  onlyoffice.svg
+opencloud.svg  open-cloud.svg
+openwebui-ollama.svg  open-webui-light.svg
+partdb.svg  part-db-light.svg
+plex.svg  plex-light.svg
+redlib.svg  redlib-light.svg
+restic-server.webp  restic.webp
+snipeit.webp  snipe-it.webp
+solr.svg  apache-solr.svg
+sonatype-nexus.svg  nexus.svg
+urbackup-client.webp  urbackup.webp
+vaultwarden.svg  vaultwarden-light.svg
+victoria-logs.svg  victorialogs.svg
+victoria-metrics.svg  victoriametrics-light.svg
+viseron.svg  viseron-light.svg
